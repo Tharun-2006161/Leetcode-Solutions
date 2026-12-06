@@ -1,6 +1,5 @@
 class Solution:
-    def isValidSudoku(self, board: List[List[str]]) -> bool:
-        
+    def isValidSudoku(self, board: list[list[str]]) -> bool:
         for i in range(9):
             s = set()
             for j in range(9):
@@ -9,7 +8,6 @@ class Solution:
                     return False
                 elif item != ".":
                     s.add(item)
-        
         for i in range(9):
             s = set()
             for j in range(9):
@@ -19,8 +17,9 @@ class Solution:
                 elif item != ".":
                     s.add(item)
         
-        starts = [(0,0),(0,3),(0,6),(3,0),(3,3),(3,6),(6,0),(6,3),(6,6)]
-        for i, j in starts:
+        st = [[0,0],[0,3],[0,6],[3,0],[3,3],[3,6],[6,0],[6,3],[6,6]]
+
+        for i, j in st:
             s = set()
             for row in range(i, i + 3):
                 for col in range(j, j + 3):
