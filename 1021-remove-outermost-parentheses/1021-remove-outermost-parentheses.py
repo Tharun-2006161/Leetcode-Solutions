@@ -1,17 +1,19 @@
 class Solution:
     def removeOuterParentheses(self, s: str) -> str:
+        res = list(s)
         i = 0
         j = 0
+        ans = ""
         c = 0
-        res = ""
-        while i < len(s) and j < len(s):
-            if s[j] == "(":
+        while i < len(res) and j < len(res):
+            if res[j] == "(":
                 c += 1
-            elif s[j] == ")":
+            elif res[j] == ")":
                 c -= 1
             if c == 0:
-                res += s[i + 1:j]
-                i = (j + 1)
+                ans += "".join(res[i + 1: j])
+                i = j
+                i += 1
             j += 1
-        return res
-            
+        
+        return ans
